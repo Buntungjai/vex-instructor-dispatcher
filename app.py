@@ -559,6 +559,9 @@ if f_matrix and f_timetable:
 
     c1, c2, c3, c4, c5 = st.columns([1.2, 1.3, 1.3, 1.2, 1.0])
     with c1:
+        # --- เพิ่ม 2 บรรทัดนี้เพื่อดักปีเพี้ยน ---
+        if default_date.year > 2100:
+            default_date = default_date.replace(year=2027)
         target_date = st.date_input(
             "วันที่จัดงาน (วันเริ่ม)",
             value=default_date,
