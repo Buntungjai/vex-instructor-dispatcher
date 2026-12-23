@@ -562,8 +562,6 @@ if f_matrix and f_timetable:
         target_date = st.date_input(
             "วันที่จัดงาน (วันเริ่ม)",
             value=default_date,
-            min_value=datetime(2024, 1, 1),
-            max_value=datetime(2035, 12, 31),
             key=f"date_{ev_key}",
         )
         num_days = st.number_input(
