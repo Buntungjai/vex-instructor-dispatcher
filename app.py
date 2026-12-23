@@ -168,7 +168,7 @@ def parse_participants_info(raw_part):
 
 
 def parse_single_date(raw_date):
-    """แปลงวันที่จากข้อความในไฟล์ Events เป็น datetime"""
+    """แปลงวันที่จากข้อความในไฟล์ Events เป็น datetime (แก้บั๊กปี 4 หลักบวก 1957 ซ้ำแล้ว)"""
     s = str(raw_date).strip()
     m_eng = re.search(r"(\d{1,2})[-/]([A-Za-z]+)[-/](\d{2,4})", s)
     m_num = re.search(r"(\d{1,2})[-/](\d{1,2})[-/](\d{2,4})", s)
@@ -187,7 +187,7 @@ def parse_single_date(raw_date):
             d, m, y = int(m_num.group(1)), int(m_num.group(2)), int(m_num.group(3))
             if y >= 2500:
                 y -= 543
-            elif y >= 60:
+            elif 60 <= y < 100:
                 y += 1957
             elif y < 60:
                 y += 2000
@@ -246,6 +246,7 @@ def detect_event_defaults(ev_row):
     rob_str = str(ev_row.get("หุ่นยนต์ที่ต้องการ", "")).upper()
     part_str = str(ev_row.get("จำนวนผู้เข้าร่วม", "")).lower()
     lang_col = str(ev_row.get("ภาษา ไทย/อังกฤษ", "")).lower()
+    mkt_col = str(ev_row.get("อุปกรณ์ MKT", "") or "")
     equip_col = str(ev_row.get("อุปกรณ์ที่ทางโรงเรียนจัดหาให้", "")).lower()
     mode_col = str(ev_row.get("รูปแบบการอบรม", "")).lower()
     loc_col = str(ev_row.get("สถาน์ที่จัด", "")).lower()
@@ -284,14 +285,26 @@ def detect_event_defaults(ev_row):
     else:
         eng_default = "ไม่จำกัด (ไทยได้)"
 
-    # 5. การเตรียมหุ่นยนต์
+    # 5. การเตรียมหุ่นยนต์ (อ่านทั้งคอลัมน์ อุปกรณ์ MKT และ อุปกรณ์ที่ทางโรงเรียนจัดหาให้)
+    combined_equip = f"{mkt_col} {equip_col}".lower()
     if any(
-        k in equip_col
-        for k in ["ทางเราจัดหา", "เตรียมไป", "ไม่มี", "บริษัท", "all robotics"]
+        k in combined_equip
+        for k in [
+            "เตรียมอุปกรณ์",
+            "ต้องเตรียม",
+            "เตรียมไป",
+            "ทางเราจัดหา",
+            "ไม่มี",
+            "บริษัท",
+            "all robotics",
+        ]
     ):
         equip_idx = 1
     else:
         equip_idx = 0
+
+    m_set = re.search(r"(\d+)\s*(?:set|ชุด|กล่อง)", combined_equip, flags=re.IGNORECASE)
+    equip_qty = int(m_set.group(1)) if m_set else 0
 
     # 6. ตรวจจับรูปแบบ Online
     online_text = f"{mode_col} {loc_col} {act_str} {note_col}"
@@ -321,6 +334,7 @@ def detect_event_defaults(ev_row):
         ev_date,
         eng_default,
         equip_idx,
+        equip_qty,
         is_tbc,
         default_weekdays,
         default_lookahead,
@@ -433,6 +447,7 @@ if f_matrix and f_timetable:
     default_part_num = 0
     default_part_unit = "คน"
     default_equip_idx = 0
+    default_equip_qty = 0
     is_tbc_event = False
     default_weekdays = ["จันทร์", "อังคาร", "พุธ", "พฤหัสบดี", "ศุกร์"]
     default_lookahead = 14
@@ -462,6 +477,7 @@ if f_matrix and f_timetable:
                 default_date,
                 default_eng,
                 default_equip_idx,
+                default_equip_qty,
                 is_tbc_event,
                 default_weekdays,
                 default_lookahead,
@@ -559,7 +575,7 @@ if f_matrix and f_timetable:
 
     c1, c2, c3, c4, c5 = st.columns([1.2, 1.3, 1.3, 1.2, 1.0])
     with c1:
-        # --- เพิ่ม 2 บรรทัดนี้เพื่อดักปีเพี้ยน ---
+        # ดักไว้กรณีปีเพี้ยนเกินจริง
         if default_date.year > 2100:
             default_date = default_date.replace(year=2027)
         target_date = st.date_input(
@@ -715,11 +731,12 @@ if f_matrix and f_timetable:
                 key=f"eq_{ev_key}",
             )
             if equip_mode == "ครูต้องเตรียมหุ่นยนต์ไปเอง":
+                init_kits = default_equip_qty if default_equip_qty > 0 else rec_kits
                 kit_count = st.number_input(
                     "จำนวนชุดหุ่นยนต์ (กล่อง/ชุด)",
                     min_value=1,
                     max_value=50,
-                    value=min(50, rec_kits),
+                    value=min(50, init_kits),
                     key=f"kits_{ev_key}",
                 )
                 has_field = st.checkbox(
