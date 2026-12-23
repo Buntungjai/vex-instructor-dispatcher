@@ -1,0 +1,29 @@
+﻿Teacher Skill Matrix,,,,,,,,,,,,,,,,,,,
+รายชื่อครูตาม Timetable_Staff_2026  |  พื้นหลังเหลือง = ช่องที่ต้องกรอก (ใส่ ✓ ในหลักสูตรที่สอนได้)  |  วันว่างรายวันดูที่ชีท Monthly Calendar,,,,,,,,,,,,,,,,,,,
+,,สอนนักเรียน (Teaching),,,,,Train the Trainer (TTT),,,,แข่งขัน (Competition),,,,,,,,
+No.,ชื่อครู,VEX 123,VEX GO,VEX AIM,VEX IQ,VEX V5,TTT AIM,TTT GO,TTT IQ,TTT V5,Comp. IQ,Comp. V5,ความสามารถ (สรุป),ระดับภาษาอังกฤษ,เหมาะสำหรับโรงเรียน,ช่วงเวลาที่สะดวก,หมายเหตุเพิ่มเติม,พิกัดที่พัก,มีรถยนต์ส่วนตัว
+1,Krittee (Amon),✓,✓,✓,✓,✓,✓,✓,✓,✓,✓,✓,"VEX 123, GO, AIM, IQ, V5 | TTT: AIM, GO, IQ, V5 | Comp: IQ, V5",Advanced / Fluent,,,,"13.90065059268582, 100.52982946441776",✓
+2,Krissuree (Aaey),✓,✓,✓,✓,✓,✓,✓,✓,✓,✓,✓,"VEX 123, GO, AIM, IQ, V5 | TTT: AIM, GO, IQ, V5 | Comp: IQ, V5",Intermediate,,,,"13.90065059268582, 100.52982946441776",✓
+3,Akarawin (Earth),✓,✓,✓,✓,✓,✓,✓,✓,✓,✓,✓,"VEX 123, GO, AIM, IQ, V5 | TTT: AIM, GO, IQ, V5 | Comp: IQ, V5",Intermediate,,,,"13.90065059268582, 100.52982946441776",✓
+4,Titiwut (Non),✓,✓,✓,✓,✓,✓,✓,✓,✓,✓,✓,"VEX 123, GO, AIM, IQ, V5 | TTT: AIM, GO, IQ, V5 | Comp: IQ, V5",Basic / Conversational,,,,"13.90065059268582, 100.52982946441776",✓
+5,Matika (Ploy),✓,✓,✓,✓,✓,✓,✓,✓,✓,✓,,"VEX 123, GO, AIM, IQ, V5 | TTT: AIM, GO, IQ, V5 | Comp: IQ",Basic / Conversational,,,,"13.90065059268582, 100.52982946441776",
+6,Athitaya (Key),✓,✓,✓,✓,,✓,✓,✓,,,,"VEX 123, GO, AIM, IQ | TTT: AIM, GO, IQ",Intermediate,,,,"13.90065059268582, 100.52982946441776",
+7,Pongsakorn (Book),✓,✓,✓,✓,,✓,✓,✓,✓,,,"VEX 123, GO, AIM, IQ | TTT: AIM, GO, IQ, V5",Basic / Conversational,,,,"13.794692987478589, 100.43025967534214",✓
+8,Nattawut (Sia),✓,✓,✓,✓,✓,✓,✓,✓,✓,✓,✓,"VEX 123, GO, AIM, IQ, V5 | TTT: AIM, GO, IQ, V5 | Comp: IQ, V5",Basic / Conversational,,,,"13.90065059268582, 100.52982946441776",
+9,Piyanat (Tonkla),✓,✓,✓,✓,,✓,✓,✓,✓,,,"VEX 123, GO, AIM, IQ | TTT: AIM, GO, IQ, V5",Advanced / Fluent,,,,"13.90065059268582, 100.52982946441776",
+10,Kanin (TOP),✓,✓,✓,✓,,✓,✓,✓,,,,"VEX 123, GO, AIM, IQ | TTT: AIM, GO, IQ",,,,,"13.90065059268582, 100.52982946441776",
+11,Pongsakorn (Tiger),✓,✓,✓,✓,,✓,✓,✓,,,,"VEX 123, GO, AIM, IQ | TTT: AIM, GO, IQ",,,,,"13.90065059268582, 100.52982946441776",
+12,Kongkiat (Wake),,,,,,,,,,,,,,,,,,
+13,Nathandda (Auy),,,,,,,,,,,,,,,,,,
+14,Komgrid (Boss),,,,,,,,,,,,,,,,,,
+15,Pakjira (Yam),,,,,,,,,,,,,,,,,,
+16,Jiaranai (Jia),,,,,,,,,,,,,,,,,,
+17,Theethanat (Nott),,,,,,,,,,,,,,,,,,
+18,Sanhanat (Gems),,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
